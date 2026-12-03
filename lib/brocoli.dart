@@ -1,0 +1,577 @@
+import 'package:firstproject/twenteefive.dart';
+import 'package:firstproject/twenteefour.dart';
+import 'package:firstproject/twenteeseven.dart';
+import 'package:firstproject/twenteesix.dart';
+import 'package:firstproject/twenteetwo.dart';
+import 'package:flutter/material.dart';
+
+class Broccoli extends StatefulWidget {
+  const Broccoli({super.key});
+
+  @override
+  State<Broccoli> createState() => _BroccoliState();
+}
+
+class _BroccoliState extends State<Broccoli> {
+  bool isFavourite = false;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color.fromRGBO(247, 250, 245, 1),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 0,
+        selectedItemColor: Colors.green,
+        unselectedItemColor: Colors.grey,
+        type: BottomNavigationBarType.fixed,
+
+        items: [
+          BottomNavigationBarItem(
+            icon: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Twenteetwo()),
+                );
+              },
+              icon: Icon(Icons.home),
+            ),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Twenteefour()),
+                );
+              },
+              icon: Icon(Icons.favorite_outline),
+            ),
+            label: "Wishlist",
+          ),
+          BottomNavigationBarItem(
+            icon: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Twenteefive()),
+                );
+              },
+              icon: Icon(Icons.shopping_cart_outlined),
+            ),
+            label: "Cart",
+          ),
+          BottomNavigationBarItem(
+            icon: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Twenteesix()),
+                );
+              },
+              icon: Icon(Icons.receipt_long),
+            ),
+            label: "Orders",
+          ),
+          BottomNavigationBarItem(
+            icon: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Twenteeseven()),
+                );
+              },
+              icon: Icon(Icons.person_outline),
+            ),
+            label: "Profile",
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+
+            children: [
+              Stack(
+                children: [
+                  Container(
+                    height: 280,
+                    width: double.infinity,
+
+                    margin: const EdgeInsets.all(8),
+
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xffDFF7D8),
+                          Color.fromARGB(255, 215, 219, 212),
+                        ],
+
+                        begin: Alignment.topLeft,
+
+                        end: Alignment.bottomRight,
+                      ),
+
+                      borderRadius: const BorderRadius.only(
+                        bottomLeft: Radius.circular(45),
+
+                        bottomRight: Radius.circular(45),
+                      ),
+                    ),
+
+                    child: Stack(
+                      alignment: Alignment.center,
+
+                      children: [
+                        Align(
+                          alignment: const Alignment(0, 0.1),
+
+                          child: Image.asset(
+                            "assets/images/ima4.png",
+
+                            height: 200,
+
+                            width: 200,
+
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 45,
+
+                    left: 20,
+
+                    child: Container(
+                      height: 40,
+
+                      width: 40,
+
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
+                        child: Icon(Icons.arrow_back),
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 45,
+
+                    right: 20,
+
+                    child: Container(
+                      height: 40,
+
+                      width: 40,
+
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.shade300,
+                            blurRadius: 10,
+                          ),
+                        ],
+                      ),
+
+                      child: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            isFavourite = !isFavourite;
+                          });
+
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Twenteefour(),
+                            ),
+                          );
+                        },
+                        child: Icon(
+                          isFavourite ? Icons.favorite : Icons.favorite_border,
+                          color: Colors.green,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 20),
+
+              Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+
+                  children: [
+                    Container(
+                      height: 5,
+
+                      width: 30,
+
+                      decoration: BoxDecoration(
+                        color: Colors.green,
+
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+
+                    SizedBox(width: 8),
+
+                    Container(
+                      height: 5,
+
+                      width: 18,
+
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade300,
+
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Container(
+                      height: 5,
+
+                      width: 13,
+
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade300,
+
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              SizedBox(height: 20),
+
+              Padding(
+                padding: EdgeInsets.all(15),
+
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+
+                      children: [
+                        Text(
+                          "Fresh Natural\nBroccoli",
+                          style: TextStyle(
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        Row(
+                          children: [
+                            Container(
+                              height: 35,
+                              width: 35,
+
+                              decoration: BoxDecoration(
+                                color: Colors.green,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+
+                              child: Icon(
+                                Icons.remove,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+
+                            SizedBox(width: 8),
+
+                            Text(
+                              "2 Kg",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+
+                            SizedBox(width: 8),
+
+                            Container(
+                              height: 35,
+                              width: 35,
+
+                              decoration: BoxDecoration(
+                                color: Colors.green,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+
+                              child: Icon(
+                                Icons.add,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 10),
+
+                    Row(
+                      children: [
+                        Text(
+                          "₹230.55",
+
+                          style: TextStyle(
+                            color: Colors.green,
+
+                            fontSize: 22,
+
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        Text(" /1 kg", style: TextStyle(color: Colors.grey)),
+                      ],
+                    ),
+
+                    SizedBox(height: 15),
+
+                    Row(
+                      children: [
+                        Icon(Icons.star, color: Colors.orange),
+
+                        Icon(Icons.star, color: Colors.orange),
+
+                        Icon(Icons.star, color: Colors.orange),
+
+                        Icon(Icons.star, color: Colors.orange),
+
+                        Icon(Icons.star_border, color: Colors.grey),
+
+                        SizedBox(width: 8),
+
+                        Text("(4.4)", style: TextStyle(color: Colors.grey)),
+                      ],
+                    ),
+
+                    SizedBox(height: 20),
+
+                    Text(
+                      "Description",
+
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 8),
+
+                    Text(
+                      "Fresh organic broccoli rich in Vitamin C, fiber and antioxidants. "
+                      "It is perfect for salads, soups and healthy meals.",
+
+                      style: TextStyle(color: Colors.grey, height: 1.5),
+                    ),
+
+                    SizedBox(height: 25),
+
+                    Text(
+                      "Similar Product",
+
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 15),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+
+                      children: [
+                        Container(
+                          height: 75,
+                          width: 75,
+
+                          decoration: BoxDecoration(
+                            color: Colors.green.shade50,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+
+                          child: Padding(
+                            padding: EdgeInsets.all(10),
+
+                            child: Image.asset(
+                              "assets/images/bell.png",
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+
+                        Container(
+                          height: 75,
+                          width: 75,
+
+                          decoration: BoxDecoration(
+                            color: Colors.green.shade50,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+
+                          child: Padding(
+                            padding: EdgeInsets.all(10),
+
+                            child: Image.asset(
+                              "assets/images/carrot.png",
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+
+                        Container(
+                          height: 75,
+                          width: 75,
+
+                          decoration: BoxDecoration(
+                            color: Colors.green.shade50,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+
+                          child: Padding(
+                            padding: EdgeInsets.all(10),
+
+                            child: Image.asset(
+                              "assets/images/bring.png",
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+
+                        Container(
+                          height: 75,
+                          width: 75,
+
+                          decoration: BoxDecoration(
+                            color: Colors.green.shade50,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+
+                          child: Padding(
+                            padding: EdgeInsets.all(10),
+
+                            child: Image.asset(
+                              "assets/images/mul.png",
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 25),
+              Container(
+                height: 90,
+
+                margin: EdgeInsets.symmetric(horizontal: 15),
+
+                padding: EdgeInsets.all(15),
+
+                decoration: BoxDecoration(
+                  color: Colors.white,
+
+                  borderRadius: BorderRadius.circular(20),
+
+                  boxShadow: [
+                    BoxShadow(color: Colors.grey.shade300, blurRadius: 10),
+                  ],
+                ),
+
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                      children: [
+                        Text(
+                          "Total",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+
+                        Text(
+                          "₹230.55",
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Twenteefive(),
+                          ),
+                        );
+                      },
+
+                      child: Container(
+                        height: 50,
+
+                        width: 150,
+
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+
+                        child: Center(
+                          child: Text(
+                            "Add Cart",
+
+                            style: TextStyle(
+                              color: Colors.white,
+
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
